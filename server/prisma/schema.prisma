@@ -1,0 +1,236 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  STAFF
+  VIEWER
+}
+
+enum ItemStatus {
+  SERVICEABLE
+  UNSERVICEABLE
+  DEPLOYED
+  ON_HOLD
+}
+
+enum PhotoType {
+  ITEM
+  DEPLOYMENT
+  RETURN
+  DOCUMENTATION
+}
+
+enum IssuanceStatus {
+  BORROWED
+  DONATED
+  TRANSFERRED
+}
+
+enum DeploymentStatus {
+  BORROWED
+  DONATED
+  TRANSFERRED
+  RETURNED
+  OVERDUE
+}
+
+enum NotificationType {
+  OVERDUE_DEPLOYMENT
+  SUPPLIES_LOW_STOCK
+  SUPPLIES_OUT_OF_STOCK
+  DUE_SOON_DIGEST
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  username     String        @unique
+  password     String
+  avatarPath   String?
+  role         UserRole      @default(VIEWER)
+  office       String
+  dateEmployed DateTime
+  dateResigned DateTime?
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sessions              UserSession[]
+  itemsAdded            Item[]                       @relation("ItemAddedBy")
+  itemsDiscarded        Item[]                       @relation("ItemDiscardedBy")
+  itemPhotos            ItemPhoto[]
+  deployments           Deployment[]                 @relation("DeploymentCreatedBy")
+  accountabilityHistory ItemAccountabilityHistory[]  @relation("AccountabilityAssignedBy")
+  notificationReads     NotificationRead[]
+}
+
+model UserSession {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastHeartbeatAt DateTime @default(now())
+  createdAt       DateTime @default(now())
+  userAgent       String?
+
+  @@index([userId])
+}
+
+model Classification {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String
+  createdAt   DateTime @default(now())
+  items       Item[]
+}
+
+model Item {
+  id                    String                       @id @default(uuid())
+  classificationId    String
+  classification      Classification               @relation(fields: [classificationId], references: [id])
+  article               String?
+  description           String
+  serialNumber          String?
+  propertyNumber        String?
+  unitOfMeasure         String
+  unitValue             Decimal?                     @db.Decimal(14, 2)
+  quantity              Int
+  deliveryDate          DateTime
+  dateIssued            DateTime
+  location              String
+  status                ItemStatus                   @default(SERVICEABLE)
+  addedById             String
+  addedBy               User                         @relation("ItemAddedBy", fields: [addedById], references: [id])
+  discardedAt           DateTime?
+  discardedById         String?
+  discardedBy           User?                        @relation("ItemDiscardedBy", fields: [discardedById], references: [id], onDelete: SetNull)
+  createdAt             DateTime                     @default(now())
+  updatedAt             DateTime                     @updatedAt
+  photos                ItemPhoto[]
+  deployments           Deployment[]
+  accountablePerson     AccountablePerson            @relation(fields: [accountablePersonId], references: [id])
+  accountablePersonId   String
+  accountabilityHistory ItemAccountabilityHistory[]
+
+  @@index([discardedAt])
+}
+
+model ItemPhoto {
+  id           String      @id @default(uuid())
+  itemId       String
+  item         Item        @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  deploymentId String?
+  deployment   Deployment? @relation(fields: [deploymentId], references: [id], onDelete: SetNull)
+  filePath     String
+  caption      String?
+  photoType    PhotoType
+  takenAt      DateTime
+  uploadedById String
+  uploadedBy   User        @relation(fields: [uploadedById], references: [id])
+  createdAt    DateTime    @default(now())
+}
+
+model AccountablePerson {
+  id                    String                       @id @default(uuid())
+  name                  String
+  position              String
+  department            String?
+  contactInfo           String?
+  createdAt             DateTime                     @default(now())
+  updatedAt             DateTime                     @updatedAt
+  deployments           Deployment[]
+  items                 Item[]
+  accountabilityHistory ItemAccountabilityHistory[]
+}
+
+model Deployment {
+  id                  String            @id @default(uuid())
+  itemId              String
+  item                Item              @relation(fields: [itemId], references: [id])
+  accountablePersonId String
+  accountablePerson   AccountablePerson @relation(fields: [accountablePersonId], references: [id])
+  quantity            Int               @default(1)
+  deploymentDate      DateTime
+  deploymentLocation  String
+  issuedBy            String?
+  issuedTo            String
+  dateIssued          DateTime
+  expectedReturnAt    DateTime?
+  dateReceived        DateTime?
+  dateReturned        DateTime?
+  transferFrom        String?
+  transferTo          String?
+  issuanceStatus      IssuanceStatus
+  remarks             String?
+  status              DeploymentStatus
+  createdById         String
+  createdBy           User              @relation("DeploymentCreatedBy", fields: [createdById], references: [id])
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  photos              ItemPhoto[]
+
+  @@index([itemId])
+  @@index([accountablePersonId])
+  @@index([dateReturned])
+  @@index([issuanceStatus])
+}
+
+model ItemAccountabilityHistory {
+  id                  String            @id @default(uuid())
+  itemId              String
+  item                Item              @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  accountablePersonId String
+  accountablePerson   AccountablePerson @relation(fields: [accountablePersonId], references: [id])
+  assignedById        String
+  assignedBy          User              @relation("AccountabilityAssignedBy", fields: [assignedById], references: [id])
+  assignedAt          DateTime          @default(now())
+  note                String?
+
+  @@index([itemId])
+  @@index([accountablePersonId])
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  type      NotificationType
+  entityKey String           @unique
+  title     String
+  body      String?
+  linkHref  String
+  payload   Json?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  reads     NotificationRead[]
+}
+
+model NotificationRead {
+  id               String       @id @default(uuid())
+  userId           String
+  notificationId   String
+  readAt           DateTime     @default(now())
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notification     Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, notificationId])
+  @@index([userId])
+}
+
+model AuditLog {
+  id            String   @id @default(uuid())
+  createdAt     DateTime @default(now())
+  actorUserId   String?
+  actorName     String
+  actorUsername String
+  action        String
+  entityType    String
+  entityId      String?
+  summary       String
+
+  @@index([createdAt, id])
+  @@index([action])
+}
