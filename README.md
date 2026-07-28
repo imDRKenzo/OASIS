@@ -58,6 +58,6 @@ To get a local copy up and running, follow these simple steps.
 
 1. **Clone the repository**
    ```sh
-   git clone [https://github.com/imDRKenzo/OASIS.git](https://github.com/imDRKenzo/OASIS.git)
+   git clone https://github.com/imDRKenzo/OASIS.git
    cd OASIS
    
