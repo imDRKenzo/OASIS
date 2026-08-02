@@ -45,6 +45,15 @@
 
 ---
 
+## 🚀 Getting Started
+
+To get a local copy of the code, follow the instructions below.
+
+### Prerequisites
+- Node.js (v18 or higher recommended)
+- PostgreSQL installed and running locally
+- Git
+
 ### Clone the repository
 
    ```sh
