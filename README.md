@@ -54,10 +54,18 @@ To get a local copy up and running, follow these simple steps.
 - PostgreSQL installed and running locally
 - Git
 
-### Installation
+### Clone the repository
 
-1. **Clone the repository**
    ```sh
    git clone https://github.com/imDRKenzo/OASIS.git
    cd OASIS
-   
+   ```
+
+---
+
+## 👨‍💻 Author
+
+**Laurence U. Sipol**
+- 💼 LinkedIn: [Laurence Sipol](https://www.linkedin.com/in/laurence-sipol)
+- 🐙 GitHub: [@imDRKenzo](https://github.com/imDRKenzo)
+- 📧 Email: laurencesipol02@gmail.com
