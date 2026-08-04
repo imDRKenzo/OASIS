@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>🏢 OASIS</h1>
+  <h1>OASIS</h1>
   <p><b>Office Asset Services Inventory System</b></p>
   <p>A full-stack, audit-driven inventory and deployment platform developed for the Department of Information and Communications Technology (DICT) Nueva Vizcaya Provincial Office.</p>
 
@@ -14,22 +14,22 @@
 
 ---
 
-## 📖 About The Project
+## About The Project
 
 **OASIS** (Office Asset Services Inventory System) is a comprehensive asset management solution engineered to modernize the tracking, auditing, and deployment of government IT resources. Built to run securely on a local server environment, the system provides strict accountability and streamlined workflows for the DICT Provincial Office.
 
-### ✨ Key Features
+### Key Features
 
-- **🛡️ Role-Based Access Control (RBAC):** Secure, multi-tiered access ensuring users only interact with assets and data relevant to their clearance level.
-- **💓 Session Security:** Implemented session heartbeats to actively monitor user activity and maintain strict system security.
-- **🔄 Automated Deployment Workflows:** Streamlines the process of assigning, transferring, and decommissioning office assets.
-- **🔔 Notification Center:** A real-time hub for asset tracking updates, deployment alerts, and system notifications.
-- **📁 Advanced File Integration:** Integrated seamless file upload capabilities utilizing TanStack React Query and the Next.js App Router for document attachments and asset imagery.
-- **📊 Audit-Driven Architecture:** Complete historical tracking of all asset movements and modifications for government compliance and transparency.
+- **Role-Based Access Control (RBAC):** Secure, multi-tiered access ensuring users only interact with assets and data relevant to their clearance level.
+- **Session Security:** Implemented session heartbeats to actively monitor user activity and maintain strict system security.
+- **Automated Deployment Workflows:** Streamlines the process of assigning, transferring, and decommissioning office assets.
+- **Notification Center:** A real-time hub for asset tracking updates, deployment alerts, and system notifications.
+- **Advanced File Integration:** Integrated seamless file upload capabilities utilizing TanStack React Query and the Next.js App Router for document attachments and asset imagery.
+- **Audit-Driven Architecture:** Complete historical tracking of all asset movements and modifications for government compliance and transparency.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
@@ -45,7 +45,7 @@
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 To get a local copy of the code, follow the instructions below.
 
@@ -63,9 +63,9 @@ To get a local copy of the code, follow the instructions below.
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Laurence U. Sipol**
-- 💼 LinkedIn: [Laurence Sipol](https://www.linkedin.com/in/laurence-sipol)
-- 🐙 GitHub: [@imDRKenzo](https://github.com/imDRKenzo)
-- 📧 Email: laurencesipol02@gmail.com
+- LinkedIn: [Laurence Sipol](https://www.linkedin.com/in/laurence-sipol)
+- GitHub: [@imDRKenzo](https://github.com/imDRKenzo)
+- Email: laurencesipol02@gmail.com
